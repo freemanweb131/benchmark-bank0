@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { getAccount, formatCurrency, formatDate, type Transaction } from "@/lib/accounts";
+import { logout } from "@/lib/auth";
 
 export default function AccountHistory() {
   const [, setLocation] = useLocation();
@@ -87,7 +88,7 @@ export default function AccountHistory() {
               <User className="w-4 h-4" />
               <span className="hidden lg:inline">My profile</span>
             </a>
-            <button onClick={() => setLocation("/")} className="hidden sm:flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="button-logout" aria-label="Log out">
+            <button onClick={() => { logout(); setLocation("/"); }} className="hidden sm:flex items-center gap-1.5 text-white/80 text-sm transition-colors" data-testid="button-logout" aria-label="Log out">
               <LogOut className="w-4 h-4" />
               <span className="hidden lg:inline">Log out</span>
             </button>
@@ -106,7 +107,7 @@ export default function AccountHistory() {
             <a href="#" className="flex items-center gap-2 px-3 py-2 text-white/80 text-sm"><MapPin className="w-4 h-4" /> ATM or Branch Locator</a>
             <a href="#" className="flex items-center gap-2 px-3 py-2 text-white/80 text-sm"><PlusCircle className="w-4 h-4" /> Add account</a>
             <a href="#" onClick={(e) => { e.preventDefault(); setLocation("/profile"); }} className="flex items-center gap-2 px-3 py-2 text-white/80 text-sm sm:hidden"><User className="w-4 h-4" /> My profile</a>
-            <button onClick={() => setLocation("/")} className="flex items-center gap-2 px-3 py-2 text-white/80 text-sm w-full sm:hidden"><LogOut className="w-4 h-4" /> Log out</button>
+            <button onClick={() => { logout(); setLocation("/"); }} className="flex items-center gap-2 px-3 py-2 text-white/80 text-sm w-full sm:hidden"><LogOut className="w-4 h-4" /> Log out</button>
           </div>
         )}
       </div>

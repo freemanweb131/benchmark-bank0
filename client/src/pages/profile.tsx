@@ -26,6 +26,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { OWNER, logout } from "@/lib/auth";
 
 export default function Profile() {
   const [, setLocation] = useLocation();
@@ -34,22 +35,23 @@ export default function Profile() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [personalInfo, setPersonalInfo] = useState({
-    firstName: "Dwaine",
-    lastName: "Braasch",
-    email: "dwaine.braasch@email.com",
-    phone: "(601) 266-4933",
-    dateOfBirth: "March 15, 19**",
-    ssn: "***-**-4933",
-    address: "118 College Drive Box 4933",
-    city: "Hattiesburg",
-    state: "MS",
-    zip: "39406",
-    country: "United States",
-    occupation: "Business Owner",
-    employer: "Braasch Enterprises LLC",
+    firstName: OWNER.firstName,
+    lastName: OWNER.lastName,
+    email: OWNER.email,
+    phone: OWNER.phone,
+    dateOfBirth: OWNER.dateOfBirthDisplay,
+    ssn: OWNER.ssnMasked,
+    address: OWNER.addressLine,
+    city: OWNER.city,
+    state: OWNER.state,
+    zip: OWNER.zip,
+    country: OWNER.country,
+    occupation: OWNER.occupation,
+    employer: OWNER.employer,
   });
 
   const handleLogout = () => {
+    logout();
     setLocation("/");
   };
 
@@ -134,7 +136,7 @@ export default function Profile() {
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="relative" data-testid="profile-avatar">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#c8102e] to-[#8b0a1e] flex items-center justify-center">
-                  <span className="text-white text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>DB</span>
+                  <span className="text-white text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>{OWNER.initials}</span>
                 </div>
                 <button
                   className="absolute bottom-0 right-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center"
@@ -145,8 +147,8 @@ export default function Profile() {
                 </button>
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900" data-testid="text-profile-name">Dwaine Braasch</h1>
-                <p className="text-xs sm:text-sm text-gray-500 mt-0.5">Member since January 2018</p>
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900" data-testid="text-profile-name">{OWNER.fullName}</h1>
+                <p className="text-xs sm:text-sm text-gray-500 mt-0.5">Member since March 2024</p>
                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 text-green-700 text-xs font-medium" data-testid="badge-verified">
                     <CheckCircle2 className="w-3 h-3" />
@@ -160,7 +162,7 @@ export default function Profile() {
             </div>
             <div className="sm:text-right pl-20 sm:pl-0">
               <p className="text-xs text-gray-400 uppercase tracking-wider">Customer ID</p>
-              <p className="text-sm font-mono text-gray-700 mt-0.5" data-testid="text-customer-id">BMK-2018-01310</p>
+              <p className="text-sm font-mono text-gray-700 mt-0.5" data-testid="text-customer-id">{OWNER.customerId}</p>
             </div>
           </div>
         </div>
@@ -293,7 +295,7 @@ export default function Profile() {
                     <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Login & Password</h3>
                   </div>
                   <div className="divide-y divide-gray-50">
-                    <SecurityRow icon={<User className="w-5 h-5 text-[#c8102e]" />} title="Login ID" description="DwaineBraasch131" action="Change" testId="security-login-id" />
+                    <SecurityRow icon={<User className="w-5 h-5 text-[#c8102e]" />} title="Login ID" description="TyroneJJr95" action="Change" testId="security-login-id" />
                     <SecurityRow icon={<Lock className="w-5 h-5 text-[#c8102e]" />} title="Password" description="Last changed 45 days ago" action="Change" testId="security-password" />
                     <SecurityRow icon={<Fingerprint className="w-5 h-5 text-[#c8102e]" />} title="Two-Factor Authentication" description="Enabled via SMS" status="active" action="Manage" testId="security-2fa" />
                     <SecurityRow icon={<Smartphone className="w-5 h-5 text-[#c8102e]" />} title="Trusted Devices" description="3 devices registered" action="Manage" testId="security-devices" />
@@ -305,9 +307,9 @@ export default function Profile() {
                     <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Login Activity</h3>
                   </div>
                   <div className="divide-y divide-gray-50">
-                    <ActivityRow date="Feb 28, 2026 9:19 PM" device="Chrome on Windows" ip="210.70.58.xxx" location="Hattiesburg, MS" status="success" testId="activity-1" />
-                    <ActivityRow date="Feb 27, 2026 3:42 PM" device="Mobile App (iOS)" ip="210.70.58.xxx" location="Hattiesburg, MS" status="success" testId="activity-2" />
-                    <ActivityRow date="Feb 25, 2026 11:08 AM" device="Chrome on Windows" ip="210.70.58.xxx" location="Hattiesburg, MS" status="success" testId="activity-3" />
+                    <ActivityRow date="Mar 15, 2026 9:19 PM" device="Chrome on Windows" ip="73.12.45.xxx" location="West Palm Beach, FL" status="success" testId="activity-1" />
+                    <ActivityRow date="Mar 14, 2026 3:42 PM" device="Mobile App (iOS)" ip="73.12.45.xxx" location="West Palm Beach, FL" status="success" testId="activity-2" />
+                    <ActivityRow date="Mar 12, 2026 11:08 AM" device="Chrome on Windows" ip="73.12.45.xxx" location="West Palm Beach, FL" status="success" testId="activity-3" />
                     <ActivityRow date="Feb 20, 2026 7:55 PM" device="Unknown Browser" ip="185.42.91.xxx" location="Unknown" status="blocked" testId="activity-4" />
                   </div>
                 </div>
@@ -337,8 +339,8 @@ export default function Profile() {
                   </div>
                   <div className="p-4 sm:p-6">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <ChannelCard icon={<Mail className="w-5 h-5" />} title="Email" status="Primary" detail="dwaine.braasch@email.com" testId="channel-email" />
-                      <ChannelCard icon={<Phone className="w-5 h-5" />} title="SMS" status="Active" detail="(601) 266-4933" testId="channel-sms" />
+                      <ChannelCard icon={<Mail className="w-5 h-5" />} title="Email" status="Primary" detail={OWNER.email} testId="channel-email" />
+                      <ChannelCard icon={<Phone className="w-5 h-5" />} title="SMS" status="Active" detail={OWNER.phone} testId="channel-sms" />
                       <ChannelCard icon={<Smartphone className="w-5 h-5" />} title="Push" status="Active" detail="Mobile App" testId="channel-push" />
                     </div>
                   </div>

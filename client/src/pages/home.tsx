@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Building2, FileText, Award, Car, Search, ChevronDown, Phone, Menu, X } from "lucide-react";
 import heroImage from "@assets/ty57_1772505946134.png";
+import { login, isAuthenticated } from "@/lib/auth";
 
 export default function Home() {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,6 +11,12 @@ export default function Home() {
   const [loginError, setLoginError] = useState("");
   const [, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (isAuthenticated()) {
+      setLocation("/dashboard");
+    }
+  }, [setLocation]);
 
   return (
     <div className="min-h-screen bg-white" data-testid="page-home">
@@ -156,7 +163,7 @@ export default function Home() {
             <form onSubmit={(e) => {
               e.preventDefault();
               setLoginError("");
-              if (loginId === "DwaineBraasch131" && password === "DwaineBraa131@") {
+              if (login(loginId, password)) {
                 setLocation("/dashboard");
               } else {
                 setLoginError("Invalid Login ID or Password. Please try again.");
